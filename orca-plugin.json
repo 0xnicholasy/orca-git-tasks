@@ -1,0 +1,109 @@
+{
+  "manifestVersion": 2,
+  "id": "git-tasks",
+  "name": "Git Tasks",
+  "version": "0.1.0",
+  "description": "Open pull requests and issues for every GitHub repo you have in Orca, in one sidebar panel. Sort by recent activity, size or comments, see checks and reviews at a glance, and start an agent session that checks out a PR, reviews it, or fixes an issue, in the right project.",
+  "author": {
+    "name": "0xnicholasy",
+    "url": "https://github.com/0xnicholasy"
+  },
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.300"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "tasks",
+        "title": "Git Tasks",
+        "icon": "branch",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "gitTasks.showPanel",
+        "title": "Git Tasks: Show the Git Tasks Panel"
+      },
+      {
+        "id": "gitTasks.refresh",
+        "title": "Git Tasks: Reload Pull Requests and Issues"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "summary",
+        "text": "Git Tasks",
+        "icon": "branch",
+        "tooltip": "Open pull requests and issues. Click to show the panel.",
+        "command": "gitTasks.showPanel"
+      }
+    ],
+    "settings": [
+      {
+        "key": "agent",
+        "title": "Agent",
+        "description": "Agent id to start sessions with, as `orca agent installed` lists it (claude, codex, ...). Empty uses Orca's default agent.",
+        "type": "string",
+        "default": "",
+        "placeholder": "Orca's default agent",
+        "maxLength": 64
+      },
+      {
+        "key": "checkoutPrompt",
+        "title": "Check out prompt",
+        "description": "What a new pull request session is asked. {number}, {url}, {repo}, {branch} and {base} are filled in. Empty uses the built-in prompt.",
+        "type": "string",
+        "default": "",
+        "multiline": true,
+        "maxLength": 4000
+      },
+      {
+        "key": "reviewPrompt",
+        "title": "Review prompt",
+        "description": "What a review session is asked, for example `/review-pr {number}`. {number}, {url}, {repo}, {branch} and {base} are filled in. Empty uses the built-in prompt.",
+        "type": "string",
+        "default": "",
+        "multiline": true,
+        "maxLength": 4000
+      },
+      {
+        "key": "fixPrompt",
+        "title": "Fix issue prompt",
+        "description": "What an issue session is asked. {number}, {url} and {repo} are filled in. Empty uses the built-in prompt.",
+        "type": "string",
+        "default": "",
+        "multiline": true,
+        "maxLength": 4000
+      },
+      {
+        "key": "refreshMinutes",
+        "title": "Refresh every (minutes)",
+        "description": "How often the lists reload from GitHub while the panel shows. Hidden, they reload every 15 minutes for the status bar count.",
+        "type": "integer",
+        "default": 3,
+        "minimum": 1,
+        "maximum": 60
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ]
+}

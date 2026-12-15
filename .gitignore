@@ -1,0 +1,5 @@
+node_modules/
+.orca/
+tasks/
+.DS_Store
+.claude/settings.local.json
