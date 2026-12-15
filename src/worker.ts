@@ -29,7 +29,12 @@ import './protocol'
 
 /** What a process printed and whether it failed; `missing` when the binary was not found. */
 export type RunResult = { out: string; err: string; failed: boolean; missing?: boolean }
-export type Runner = (args: string[], cwd?: string) => Promise<RunResult>
+/**
+ * Runs a binary by name or path. It takes no working directory on purpose: on Windows a bare name
+ * is looked up in the working directory first, so starting one inside a cloned repo could run a
+ * `git.exe` that repo ships. Commands that act on a folder name it in their arguments (`git -C`).
+ */
+export type Runner = (args: string[]) => Promise<RunResult>
 export type Deps = { gh: Runner; orca: Runner; git: Runner; clock?: () => number }
 
 // Resource budget, measured on 18 repos (2026-12-15): one GraphQL request per 20 repos, about 5 s
@@ -62,7 +67,7 @@ export const REFRESH_COMMAND = 'gitTasks.refresh'
 const GH_MISSING = "GitHub's command-line tool (gh) was not found. Install it (brew install gh) and run `gh auth login`."
 const ORCA_MISSING = "Orca's command-line tool (orca) was not found. Install it from Orca's settings."
 
-function execOnce(file: string, args: string[], cwd?: string): Promise<RunResult> {
+function execOnce(file: string, args: string[]): Promise<RunResult> {
   return new Promise((resolve) => {
     execFile(
       file,
@@ -71,7 +76,6 @@ function execOnce(file: string, args: string[], cwd?: string): Promise<RunResult
         timeout: 60_000,
         maxBuffer: 64 * 1024 * 1024,
         windowsHide: true,
-        ...(cwd ? { cwd } : {}),
         // gh must never wait on a prompt or page its output: no one can answer from a worker.
         env: { ...process.env, GH_PROMPT_DISABLED: '1', GH_NO_UPDATE_NOTIFIER: '1', NO_COLOR: '1', PAGER: 'cat', GH_PAGER: 'cat' }
       },
@@ -89,10 +93,10 @@ function execOnce(file: string, args: string[], cwd?: string): Promise<RunResult
  */
 export function firstFound(candidates: readonly string[]): Runner {
   let resolved: string | null = null
-  return async (args, cwd) => {
-    if (resolved) return execOnce(resolved, args, cwd)
+  return async (args) => {
+    if (resolved) return execOnce(resolved, args)
     for (const candidate of candidates) {
-      const result = await execOnce(candidate, args, cwd)
+      const result = await execOnce(candidate, args)
       if (result.missing) continue
       resolved = candidate
       return result
@@ -242,10 +246,10 @@ export function createActivate(deps: Deps) {
         projects
           .filter((project) => project.kind === 'git' && !project.hidden && (project.hostId === 'local' || project.hostId === null))
           .map(async (project): Promise<Repo | null> => {
-            const origin = await deps.git(['remote', 'get-url', 'origin'], project.path)
+            const origin = await deps.git(['-C', project.path, 'remote', 'get-url', 'origin'])
             let slug = origin.failed ? null : parseRemote(origin.out)
             if (!slug) {
-              const all = await deps.git(['remote', '-v'], project.path)
+              const all = await deps.git(['-C', project.path, 'remote', '-v'])
               slug = all.failed ? null : (all.out.split('\n').map((line) => parseRemote(line.split(/\s+/)[1] ?? '')).find(Boolean) ?? null)
             }
             return slug ? { slug, project: project.name, projectId: project.id, path: project.path } : null

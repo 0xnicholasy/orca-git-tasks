@@ -4,7 +4,7 @@ import type { Snapshot } from './github'
 import { createActivate, deactivate, FORCE_GAP_MS, REFRESH_MINUTES, type Deps, type RunResult } from './worker'
 import { NOW, RAW_ANSWER } from './fixtures'
 
-type Call = { tool: 'gh' | 'git' | 'orca'; args: string[]; cwd?: string }
+type Call = { tool: 'gh' | 'git' | 'orca'; args: string[] }
 
 const PROJECTS = {
   projects: [
@@ -48,9 +48,9 @@ function setup(fakes: Fakes = {}, host: MockHostOptions = {}) {
       // gh exits 1 on partial data (the dotfiles repo is gone) and still prints it.
       return fakes.gh ? fakes.gh(args) : { out: JSON.stringify(RAW_ANSWER), err: 'gh: Could not resolve', failed: true }
     },
-    git: async (args, cwd) => {
-      calls.push({ tool: 'git', args, ...(cwd ? { cwd } : {}) })
-      const url = cwd ? REMOTES[cwd] : undefined
+    git: async (args) => {
+      calls.push({ tool: 'git', args })
+      const url = args[0] === '-C' && args[1] ? REMOTES[args[1]] : undefined
       return url ? ok(`${url}\n`) : { out: '', err: 'no such remote', failed: true }
     },
     orca: async (args) => {
@@ -91,7 +91,7 @@ test('the first request waits for GitHub; later ones answer from memory until th
   // One GraphQL request for the three GitHub repos; folder and GitLab projects are left out.
   assert.equal(t.count('gh'), 1)
   assert.match(t.calls.find((call) => call.tool === 'gh')?.args[3] ?? '', /r2: repository\(owner: "me", name: "dotfiles"\)/)
-  assert.ok(!t.calls.some((call) => call.cwd === '/code/notes'))
+  assert.ok(!t.calls.some((call) => call.args[1] === '/code/notes'))
   assert.deepEqual(t.host.callsOf('statusBar.update').at(-1), {
     id: 'summary',
     text: '2 PRs',
