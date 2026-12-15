@@ -8,7 +8,30 @@
     "name": "0xnicholasy",
     "url": "https://github.com/0xnicholasy"
   },
+  "repository": "https://github.com/0xnicholasy/orca-git-tasks",
   "license": "MIT",
+  "icon": "media/icon.png",
+  "cover": {
+    "path": "media/cover.png",
+    "alt": "The Git Tasks panel listing pull requests from two projects, with the Issues tab behind it"
+  },
+  "screenshots": [
+    {
+      "path": "media/screenshot-prs.png",
+      "caption": "Pull requests grouped by project, with checks, reviews, conflicts and size on each row.",
+      "alt": "The Git Tasks panel on its Pull requests tab: storefront and api-server sections, each row showing check and review state, author and lines changed"
+    },
+    {
+      "path": "media/screenshot-issues.png",
+      "caption": "Issues for the same projects. An agent can fix one in a new workspace and open a pull request.",
+      "alt": "The Git Tasks panel on its Issues tab: one open issue each in storefront, api-server and dotfiles"
+    },
+    {
+      "path": "media/screenshot-sort.png",
+      "caption": "One list across projects, sorted by most changes.",
+      "alt": "The Git Tasks panel showing all pull requests in a single list sorted by Most changes, largest first"
+    }
+  ],
   "engines": {
     "orca": ">=1.4.300"
   },

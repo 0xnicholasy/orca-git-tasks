@@ -8,17 +8,22 @@ an issue you can start an agent that fixes it and opens a pull request, or leave
 It covers the part of [Trailer](https://ptsochantaris.github.io/trailer/) that matters inside Orca:
 one list across repos, check and review state on each row, and items marked new when they change.
 
+![The Git Tasks panel listing pull requests from two projects, with the Issues tab behind it](media/cover.png)
+
 ## Install
 
-The plugin is not in a catalog yet. Load it from this folder:
+From the plugin's page at [onorca.dev](https://www.onorca.dev/plugins/0xnicholasy/orca-git-tasks), choose
+**Open in Orca**. Or by hand:
 
-```sh
-orca plugin dev load /path/to/orca-git-tasks
-```
+1. In Orca, open **Settings → Plugins**.
+2. If the community catalog is not added yet, choose **Add marketplace** with URL
+   `https://github.com/stablyai/orca-community-plugins.git` and ref `main`.
+3. Search for **Git Tasks** and choose **Install**.
 
-Orca lists the access the plugin asks for (see [Access](#access)) and prints the command to run
-again with `--approve <fingerprint>`. Then show the right sidebar (`Cmd+L` on macOS) and pick the
-**Git Tasks** icon, or click **N PRs** in the status bar.
+From a terminal: `orca plugin install 0xnicholasy/orca-git-tasks`.
+
+Orca shows the access the plugin asks for before it installs (see [Access](#access)). Then show the
+right sidebar (`Cmd+L` on macOS) and pick the **Git Tasks** icon, or click **N PRs** in the status bar.
 
 ## What it shows
 
@@ -42,6 +47,10 @@ plugin made one for the item, the row shows **⎇ workspace-name**.
 GitHub could not load (renamed, private, no access) shows why.
 
 **Mark N as read** clears the New marks. The first load counts everything as read.
+
+![Pull requests tab](media/screenshot-prs.png)
+![Issues tab](media/screenshot-issues.png)
+![One list sorted by most changes](media/screenshot-sort.png)
 
 ## Opening an item
 
