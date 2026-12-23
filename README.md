@@ -29,24 +29,28 @@ right sidebar (`Cmd+L` on macOS) and pick the **Git Tasks** icon, or click **N P
 
 Two tabs, **Pull requests** and **Issues**, each with:
 
-- **Project**: all projects, or one. With all projects the list is grouped by project. The button
-  beside the picker switches to one flat list.
+- **Search**: title, author, branch or label. `#123` finds that number. Press `/` to jump to it.
+- **Filter**: everyone's items, those that involve you, those you opened, those waiting for your
+  review (pull requests only) or those assigned to you. **Project** narrows the list to one project,
+  and **Repos** lists every repo found, with counts: untick one to hide its items. A repo GitHub
+  could not load (renamed, private, no access) shows why.
 - **Sort**: recently updated, newest, oldest, most changes, fewest changes (pull requests only) or
-  most comments.
-- **Show**: everyone, involves me, opened by me, review requested (pull requests only) or assigned
-  to me.
-- **Search**: title, author, branch or label. `#123` finds that number.
+  most comments. Turn off **Group by project** for one flat list.
 
-Each row shows the title and how long ago it changed, then its state in Orca's colours: **● New**
-(changed since you last opened it), checks failing, running or passing, conflicts, draft, your
-review requested, approved or changes requested. The last line has the number, author, lines added
-and removed, and comment count. When an Orca workspace is on the pull request's branch, or the
-plugin made one for the item, the row shows **⎇ workspace-name**.
+Rows follow Orca's own sidebar. A pull request's icon is orange when your review is requested, red
+when checks fail, it has conflicts or changes were requested, yellow while checks run, and green when
+it is approved or its checks pass. Drafts are grey. Beside the icon are the title and how long ago the
+item changed, then the number, author, lines added and removed, and comment count. A last line appears only when there is something to act
+on: checks failing or running, conflicts, your review requested, approved or changes requested, and
+the Orca workspace that is on the pull request's branch or that the plugin made for the item. Point
+at a row to open that workspace or the item on GitHub from it.
 
-**Repos** at the bottom lists every repo found, with counts. Untick one to hide its items. A repo
-GitHub could not load (renamed, private, no access) shows why.
+A bold title with a blue dot changed since you last opened it. Click the dot, or **Mark N as read**
+at the bottom, to clear it. The first load counts everything as read.
 
-**Mark N as read** clears the New marks. The first load counts everything as read.
+The arrow keys move through the list, `Enter` opens an item and `Escape` goes back. The panel
+reopens where you left it, on the same tab, item and scroll position, with any comment you had not
+sent yet.
 
 ![Pull requests tab](media/screenshot-prs.png)
 ![Issues tab](media/screenshot-issues.png)
@@ -107,8 +111,8 @@ The plugin runs a small Node worker (Orca's `trusted-worker` profile), so Orca a
 - `workspace:read`: list your projects and workspaces, to find each project's repo and the
   workspace on a pull request's branch.
 - `workspace:write`: show a workspace when you press **Open workspace**.
-- `storage:own`: keep the last lists (shown at once on the next start) and the workspaces the plugin
-  made.
+- `storage:own`: keep the last lists (shown at once on the next start), the workspaces the plugin
+  made, and how you left the panel: filters, read marks and unsent comments.
 - `settings:own`: read the settings above.
 
 The worker also runs these commands as your user:
@@ -120,8 +124,8 @@ The worker also runs these commands as your user:
   button.
 - `orca plugin list` and `orca plugin open` to show the panel from the status bar.
 
-The lists and the workspaces it made are stored in Orca's plugin storage. No other data leaves your
-machine except the GitHub requests above.
+What the plugin saves stays in Orca's plugin storage on your machine. The panel itself has no network access:
+images in a description show as links, and only web links open, in your browser.
 
 ## Resource use
 
@@ -136,15 +140,21 @@ when you press reload (at most once per 5 seconds). With the panel hidden, the w
   workspaces and prompts. Covered by `src/github.test.ts`.
 - `src/worker.ts`: finds the repos, runs `gh` and the `orca` CLI, caches the lists and posts them to
   open panels. Covered by `src/worker.test.ts` with fake `gh`, `git` and `orca`.
-- `src/panel.tsx`: the panel, built from Orca's components. Covered by `src/panel.test.tsx` and the
-  `src/panel.check.ts` scenarios.
+- `src/panel/`: the panel, a small React page in Orca's theme colours. `src/ui/` holds the controls it
+  shares with [Agent Board](https://github.com/0xnicholasy/orca-agent-board).
+- `panel/`: the page Orca loads, built from `src/` with `npm run build` and committed, because Orca
+  installs a plugin straight from its repo. `npm test` fails when it is out of date. Covered by
+  `tests/panel.ts`, which drives that built page.
 
 ## Develop
 
 ```sh
-orca plugin test .         # unit, worker and panel tests
-orca plugin check .        # renders each scenario in src/panel.check.ts
-npx -p typescript@5 tsc -p .
+npm install                # build and test tools, not needed to use the plugin
+orca plugin types .        # writes .orca/types for the type-checker
+npm run build              # src/ to panel/
+npm run preview            # the panel on invented data in a browser (?scenario= and ?theme=)
+npm run types
+npm test                   # panel, unit and worker tests
 orca plugin dev watch .    # loads this folder into Orca and prints its logs (Ctrl-C unloads it)
 orca plugin dev request . tasks.get --data '{}'
 ```
