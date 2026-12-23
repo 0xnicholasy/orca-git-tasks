@@ -1,0 +1,25 @@
+{
+  "name": "orca-git-tasks",
+  "private": true,
+  "type": "module",
+  "description": "Build and test tooling for the Git Tasks panel. Orca loads the committed files in panel/, never this file.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs --preview",
+    "types": "tsc -p . && tsc -p tsconfig.panel.json",
+    "test": "node scripts/build.mjs --check && node --test tests/panel.ts && orca plugin test ."
+  },
+  "devDependencies": {
+    "@types/jsdom": "30.0.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "jsdom": "31.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-icons": "5.7.0",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "typescript": "5.9.3"
+  }
+}

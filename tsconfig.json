@@ -1,6 +1,5 @@
 {
   "extends": "./.orca/types/tsconfig.json",
-  "include": [
-    "src"
-  ]
+  "include": ["src"],
+  "exclude": ["src/panel", "src/ui", "src/preview.ts"]
 }

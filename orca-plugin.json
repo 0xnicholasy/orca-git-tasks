@@ -44,8 +44,8 @@
         "id": "tasks",
         "title": "Git Tasks",
         "icon": "branch",
-        "entry": "src/panel.tsx",
-        "ui": "components"
+        "entry": "panel/index.html",
+        "ui": "html"
       }
     ],
     "commands": [

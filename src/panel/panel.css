@@ -1,0 +1,346 @@
+/* What only Git Tasks draws: diff sizes, the detail view and GitHub text. */
+
+.size {
+  font-variant-numeric: tabular-nums;
+}
+
+.size.is-coloured > :first-child {
+  color: var(--added);
+}
+
+.size.is-coloured > :last-child {
+  color: var(--removed);
+}
+
+.detail-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+}
+
+.detail-place {
+  display: flex;
+  flex: 1;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.detail {
+  padding: 12px 0 16px;
+  user-select: text;
+}
+
+.detail > * {
+  margin-inline: 12px;
+}
+
+.detail > .section,
+.detail > .loading {
+  margin-inline: 0;
+}
+
+.detail-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 21px;
+  overflow-wrap: anywhere;
+}
+
+.detail-title:focus {
+  outline: none;
+}
+
+.detail-facts,
+.detail-states {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 10px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  user-select: none;
+}
+
+.action-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.busy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.facts {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.facts > div {
+  display: flex;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.facts dt {
+  flex: none;
+  width: 68px;
+  color: var(--muted);
+}
+
+.facts dd {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.detail > .callout,
+.detail > .md,
+.detail > .quiet {
+  margin-top: 14px;
+}
+
+.detail > .section {
+  margin-top: 10px;
+}
+
+.quiet {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.checks {
+  padding: 0 12px 4px 34px;
+  font-size: 12px;
+}
+
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+}
+
+.checks svg {
+  width: 13px;
+  height: 13px;
+}
+
+.older {
+  margin-inline-start: 6px;
+}
+
+.notes {
+  padding: 0 12px;
+}
+
+.note {
+  padding: 8px 0 10px;
+}
+
+.note + .note {
+  border-top: 1px solid var(--line);
+}
+
+.note-head {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 2px;
+  font-size: 12px;
+}
+
+.note-author {
+  font-weight: 600;
+}
+
+.note-head .row-age {
+  margin-inline-start: auto;
+}
+
+.composer {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.composer textarea {
+  flex: 1;
+  field-sizing: content;
+  min-width: 0;
+  min-height: 28px;
+  max-height: 40vh;
+  padding: 5px 8px;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  outline: 0;
+  background: none;
+  font-size: 12px;
+  line-height: 16px;
+  resize: none;
+}
+
+.composer textarea:focus {
+  min-height: 60px;
+  border-color: var(--focus);
+}
+
+/* The narrowest sidebar keeps who and what; the size is one click away. */
+@media (max-width: 270px) {
+  .row-line > .size {
+    display: none;
+  }
+  .action-pair .button {
+    padding: 0 6px;
+  }
+}
+
+/* GitHub text */
+
+.md {
+  overflow-wrap: anywhere;
+}
+
+.as-written {
+  white-space: pre-wrap;
+}
+
+.md > :first-child {
+  margin-top: 0;
+}
+
+.md > :last-child {
+  margin-bottom: 0;
+}
+
+.md p,
+.md ul,
+.md ol,
+.md pre,
+.md blockquote,
+.md .md-table {
+  margin: 8px 0;
+}
+
+.md h3 {
+  margin: 16px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.md ul {
+  padding-inline-start: 18px;
+  list-style: disc;
+}
+
+.md ol {
+  padding-inline-start: 22px;
+}
+
+.md li {
+  margin: 2px 0;
+}
+
+.md li > :is(p, ul, ol) {
+  margin: 2px 0;
+}
+
+.md li::marker {
+  color: var(--muted);
+}
+
+.md .contains-task-list {
+  padding-inline-start: 20px;
+  list-style: none;
+}
+
+.md input[type='checkbox'] {
+  width: 12px;
+  height: 12px;
+  margin: 0 8px 0 -20px;
+  vertical-align: -1px;
+  accent-color: var(--fg);
+}
+
+.md a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 2px;
+}
+
+.md a:hover {
+  text-decoration-color: currentColor;
+}
+
+.md code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--current);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.md pre {
+  overflow-x: auto;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--hover);
+  line-height: 17px;
+}
+
+.md pre code {
+  padding: 0;
+  background: none;
+}
+
+.md blockquote {
+  margin-inline: 0;
+  padding-inline-start: 14px;
+  color: var(--muted);
+}
+
+.md hr {
+  height: 1px;
+  margin: 14px 0;
+  border: 0;
+  background: var(--line);
+}
+
+.md-table {
+  overflow-x: auto;
+}
+
+.md table {
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.md :is(th, td) {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  text-align: start;
+  overflow-wrap: normal;
+}
