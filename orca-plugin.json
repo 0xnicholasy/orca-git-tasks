@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "git-tasks",
   "name": "Git Tasks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Open pull requests and issues for every GitHub repo you have in Orca, in one sidebar panel. Sort by recent activity, size or comments, see checks and reviews at a glance, and start an agent session that checks out a PR, reviews it, or fixes an issue, in the right project.",
   "author": {
     "name": "0xnicholasy",
